@@ -8,7 +8,7 @@
         <General>
             <Interfaces>
                 <!-- Main interface connected to access point usually. -->
-                <NetworkInterface name="eth0" priority="10" multicast="true" presence_required="true"/>
+                <NetworkInterface name="eth0" priority="10" multicast="true" presence_required="false"/>
                 <!-- Optional interface wifi card. -->
                 <NetworkInterface name="wlan0" priority="5" multicast="true" presence_required="false"/>
             </Interfaces>

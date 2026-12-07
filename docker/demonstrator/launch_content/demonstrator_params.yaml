@@ -42,8 +42,8 @@
             interface_type: "socketcan"
             interface_name: "eduart-can1"
             enable_brs: true
-            data_baudrate: 2500000
-            sample_point: 0.95
+            data_baudrate: 2000000
+            sample_point: 0.8
             nr_of_boards: 8
             boards:
               board_0:

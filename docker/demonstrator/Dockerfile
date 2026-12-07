@@ -16,8 +16,9 @@ RUN apt update \
     libusb-1.0-0-dev
 
 RUN apt update \
-    && apt install -y --fix-missing\
-    ros-jazzy-rviz2
+    && apt install -y --fix-missing \
+    ros-jazzy-rviz2 \
+    ros-jazzy-rmw-cyclonedds-cpp
 
 #USER $USER
 
