@@ -92,12 +92,14 @@ bool SensorRingProxy::run(std::unique_ptr<manager::MeasurementManager> manager, 
   _pc2_msg_raw         = pc2_msg;
   _pc2_msg_transformed = pc2_msg;
 
+  const rclcpp::SensorDataQoS sensor_qos;
+
   // Create combined pointCloud2 publishers
   if (_enable_raw_publish) {
-    _pointcloud_pub_raw = this->create_publisher<sensor_msgs::msg::PointCloud2>("/sensors/tof_sensors/pcl_raw", 1);
+    _pointcloud_pub_raw = this->create_publisher<sensor_msgs::msg::PointCloud2>("/sensors/tof_sensors/pcl_raw", sensor_qos);
   }
   if (_enable_combined_publish) {
-    _pointcloud_pub_transformed = this->create_publisher<sensor_msgs::msg::PointCloud2>("/sensors/tof_sensors/pcl_transformed", 1);
+    _pointcloud_pub_transformed = this->create_publisher<sensor_msgs::msg::PointCloud2>("/sensors/tof_sensors/pcl_transformed", sensor_qos);
   }
 
   // Prepare individual sensor publishers and static transforms using depth sensor poses from the header
@@ -135,7 +137,7 @@ bool SensorRingProxy::run(std::unique_ptr<manager::MeasurementManager> manager, 
       sensor_msgs::msg::PointCloud2 individual_msg = pc2_msg;
       individual_msg.header.frame_id               = t.child_frame_id;
       _pc2_msg_individual_vec.push_back(individual_msg);
-      _pointcloud_pub_individual_vec.push_back(this->create_publisher<sensor_msgs::msg::PointCloud2>("/sensors/tof_sensors/pcl_individual/" + board_name, 1));
+      _pointcloud_pub_individual_vec.push_back(this->create_publisher<sensor_msgs::msg::PointCloud2>("/sensors/tof_sensors/pcl_individual/" + board_name, sensor_qos));
     }
   }
 
@@ -163,7 +165,7 @@ bool SensorRingProxy::run(std::unique_ptr<manager::MeasurementManager> manager, 
     img_msg->encoding        = "mono8";
     img_msg->is_bigendian    = false;
     img_msg->step            = img_msg->width * 1;
-    auto img_pub             = this->create_publisher<sensor_msgs::msg::Image>("/sensors/" + sensor_name, 1);
+    auto img_pub             = this->create_publisher<sensor_msgs::msg::Image>("/sensors/" + sensor_name, sensor_qos);
     _img_msg_vec.push_back(img_msg);
     _img_pub_vec.push_back(img_pub);
 
@@ -176,7 +178,7 @@ bool SensorRingProxy::run(std::unique_ptr<manager::MeasurementManager> manager, 
     colorimg_msg->encoding        = "rgb8";
     colorimg_msg->is_bigendian    = false;
     colorimg_msg->step            = colorimg_msg->width * 3;
-    auto colorimg_pub             = this->create_publisher<sensor_msgs::msg::Image>("/sensors/" + sensor_name, 1);
+    auto colorimg_pub             = this->create_publisher<sensor_msgs::msg::Image>("/sensors/" + sensor_name, sensor_qos);
     _colorimg_msg_vec.push_back(colorimg_msg);
     _colorimg_pub_vec.push_back(colorimg_pub);
   }
