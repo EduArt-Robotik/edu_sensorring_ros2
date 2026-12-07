@@ -108,7 +108,7 @@
               board_4:  # Taillight rear right
                 expected_devices: ["any_depth", "any_light"]
                 orientation: "right"
-                rotation: [0.0, 90.0, 200.0]
+                rotation: [0.0, -90.0, 20.0]
                 translation: [-0.185, -0.066, 0.050]
               board_5: # TMF8829 Minipanel
                 expected_devices: ["any_depth"]
