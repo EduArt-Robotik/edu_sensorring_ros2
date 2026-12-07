@@ -28,9 +28,9 @@ To build this node, the underlying `edu_lib_sensorring` library does not have to
 Depending on the application, a local copy may be used for development.
 The `edu_sensorring_ros2` wrapper resolves the `edu_lib_sensorring` dependency in this order:
 
-1. A local source checkout at `edu_sensorring_ros2/external/edu_lib_sensorring`.
-2. An installed package that satisfies the `4.0.0` CMake package version request.
-3. Otherwise, CMake automatically downloads and builds tag `v4.0.0`.
+1. A local source checkout at `edu_sensorring_ros2/external/edu_lib_sensorring` (used as-is for development).
+2. An installed package that satisfies the `4.0.4` CMake package version request.
+3. Otherwise, CMake automatically downloads and builds tag `v4.0.4`.
 
 For the usual setup, no separate library installation is needed.
 Internet access is required during the first configure/build when neither a local checkout nor a compatible installed package is available.
@@ -332,6 +332,8 @@ flowchart LR
 
 ## 2. Publisher
 
+All point cloud and thermal image publishers use `rclcpp::SensorDataQoS` (best effort, volatile, keep last 5).
+Subscribers must use compatible QoS; in particular, reliable subscribers cannot receive these best-effort topics.
 
 ### /sensors/tof_sensors/pcl_raw
 There is one publisher that publishes the point cloud data from all Time-of-Flight sensors of the Sensorring.
