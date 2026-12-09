@@ -11,6 +11,8 @@
                 <NetworkInterface name="eth0" priority="10" multicast="true" presence_required="true"/>
                 <!-- Optional interface wifi card. -->
                 <NetworkInterface name="wlan0" priority="5" multicast="true" presence_required="false"/>
+                <!-- Optional interface loopback. -->
+                <NetworkInterface name="lo" priority="0" multicast="false" presence_required="false"/>
             </Interfaces>
             <AllowMulticast>true</AllowMulticast>
             <MaxMessageSize>65500B</MaxMessageSize>
