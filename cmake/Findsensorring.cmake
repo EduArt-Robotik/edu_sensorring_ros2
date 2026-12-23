@@ -7,7 +7,7 @@
 #   sensorring::sensorring
 
 include_guard(GLOBAL)
-set(_SENSORRING_MIN_VERSION 4.0.4)
+set(_SENSORRING_MIN_VERSION 4.1.0)
 
 option(SENSORRING_USE_USBTINGO
   "Use USBTingo backend for edu_lib_sensorring"
